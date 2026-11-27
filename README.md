@@ -37,6 +37,21 @@ Timing (all on your `clk`):
 - A write changes only the bytes whose `sram_wmask` bit is set.
 - `sram_rdata` is 0 in the cycle after a cycle without a read.
 
+**Clock speed.** Timing analysis of the whole path (your tile → mux → spine
+→ SRAM → back to your tile) at the chip's real 3.3 V supply, with this
+example tile in each SRAM branch:
+
+| Conditions | SRAM interface works up to |
+|---|---|
+| typical (25 °C, 3.3 V) | ~50 MHz |
+| worst case (125 °C, 3.0 V, slow silicon) | ~25 MHz |
+
+Keep `clk` at **25 MHz or below** if you want margin everywhere. These numbers
+leave the SRAM macro's own access time out (it has no timing model yet): at
+25 MHz the read path has about 20 ns left for it, at 50 MHz (typical) about
+12 ns. Register your `sram_*` outputs (straight from flip-flops, as in the
+example) and keep logic between `sram_rdata` and your flip-flops short.
+
 The memory is shared by all SRAM projects on the chip. Only the selected
 project can access it, and the contents stay when another project is selected,
 so don't rely on finding your own data again after someone else ran.
@@ -73,9 +88,16 @@ netlist. If you rename your module or add source files, update
 `info.yaml`.
 
 The example design hardens with 0 DRC, 0 LVS, 0 antenna violations and
-positive setup/hold slack at 50 MHz. LibreLane reports max-slew warnings on
-the output pins; outputs are deliberately not buffered in Tiny Tapeout's
-configuration.
+positive setup/hold slack at 50 MHz.
+
+The tile template (`tile/gen_sram_tile.py`) puts all 122 signal pins at the
+positions of the mux pins they connect to (`tile/mux_pin_x.json`, measured
+from a placed chip), so the wires between mux and tile run straight. With
+pins in any other order the 79 extra wires cross in the narrow gap between
+mux and tile and the chip fails global routing. The tile also buffers its
+output ports (`DESIGN_REPAIR_BUFFER_OUTPUT_PORTS`), which Tiny Tapeout's
+normal tiles don't, because the SRAM request has to cross the chip in one
+cycle.
 
 ## Getting it onto the chip
 

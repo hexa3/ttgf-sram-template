@@ -17,6 +17,11 @@
   "GND_PIN": "VGND",
   "RT_MAX_LAYER": "Metal4",
 
+  "//": "SRAM requests leave the tile, cross the mux and a mm-long spine to the SRAM",
+  "//": "in the same cycle. Buffer the output ports so the tile's own clk->pin delay",
+  "//": "stays small (unbuffered dffrnq_1 outputs were 8 ns at 3.3V slow corner).",
+  "DESIGN_REPAIR_BUFFER_OUTPUT_PORTS": 1,
+
   "//": "Tiny Tapeout's GF180 settings (tt-support-tools tech.py): 3.3V supply",
   "VDD_PIN_VOLTAGE": 3.3,
   "LIB_SYNTH": "pdk_dir::libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__tt_025C_3v30.lib",

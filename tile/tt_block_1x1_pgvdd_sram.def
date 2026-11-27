@@ -7,494 +7,494 @@ DIEAREA ( 0 0 ) ( 693280 321440 ) ;
 COMPONENTS 0 ;
 END COMPONENTS
 PINS 122 ;
-    - clk + NET clk + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 662480 320440 ) N ;
-    - ena + NET ena + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 677040 320440 ) N ;
-    - rst_n + NET rst_n + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 647920 320440 ) N ;
-    - ui_in[0] + NET ui_in[0] + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 633360 320440 ) N ;
-    - ui_in[1] + NET ui_in[1] + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 618800 320440 ) N ;
-    - ui_in[2] + NET ui_in[2] + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 604240 320440 ) N ;
-    - ui_in[3] + NET ui_in[3] + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 589680 320440 ) N ;
-    - ui_in[4] + NET ui_in[4] + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 575120 320440 ) N ;
-    - ui_in[5] + NET ui_in[5] + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 560560 320440 ) N ;
-    - ui_in[6] + NET ui_in[6] + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 546000 320440 ) N ;
-    - ui_in[7] + NET ui_in[7] + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 531440 320440 ) N ;
-    - uio_in[0] + NET uio_in[0] + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 516880 320440 ) N ;
-    - uio_in[1] + NET uio_in[1] + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 502320 320440 ) N ;
-    - uio_in[2] + NET uio_in[2] + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 487760 320440 ) N ;
-    - uio_in[3] + NET uio_in[3] + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 473200 320440 ) N ;
-    - uio_in[4] + NET uio_in[4] + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 458640 320440 ) N ;
-    - uio_in[5] + NET uio_in[5] + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 444080 320440 ) N ;
-    - uio_in[6] + NET uio_in[6] + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 429520 320440 ) N ;
-    - uio_in[7] + NET uio_in[7] + DIRECTION INPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 414960 320440 ) N ;
-    - uio_oe[0] + NET uio_oe[0] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 167440 320440 ) N ;
-    - uio_oe[1] + NET uio_oe[1] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 152880 320440 ) N ;
-    - uio_oe[2] + NET uio_oe[2] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 138320 320440 ) N ;
-    - uio_oe[3] + NET uio_oe[3] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 123760 320440 ) N ;
-    - uio_oe[4] + NET uio_oe[4] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 109200 320440 ) N ;
-    - uio_oe[5] + NET uio_oe[5] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 94640 320440 ) N ;
-    - uio_oe[6] + NET uio_oe[6] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 80080 320440 ) N ;
-    - uio_oe[7] + NET uio_oe[7] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 65520 320440 ) N ;
-    - uio_out[0] + NET uio_out[0] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 283920 320440 ) N ;
-    - uio_out[1] + NET uio_out[1] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 269360 320440 ) N ;
-    - uio_out[2] + NET uio_out[2] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 254800 320440 ) N ;
-    - uio_out[3] + NET uio_out[3] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 240240 320440 ) N ;
-    - uio_out[4] + NET uio_out[4] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 225680 320440 ) N ;
-    - uio_out[5] + NET uio_out[5] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 211120 320440 ) N ;
-    - uio_out[6] + NET uio_out[6] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 196560 320440 ) N ;
-    - uio_out[7] + NET uio_out[7] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 182000 320440 ) N ;
-    - uo_out[0] + NET uo_out[0] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 400400 320440 ) N ;
-    - uo_out[1] + NET uo_out[1] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 385840 320440 ) N ;
-    - uo_out[2] + NET uo_out[2] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 371280 320440 ) N ;
-    - uo_out[3] + NET uo_out[3] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 356720 320440 ) N ;
-    - uo_out[4] + NET uo_out[4] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 342160 320440 ) N ;
-    - uo_out[5] + NET uo_out[5] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 327600 320440 ) N ;
-    - uo_out[6] + NET uo_out[6] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 313040 320440 ) N ;
-    - uo_out[7] + NET uo_out[7] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 298480 320440 ) N ;
     - sram_cs + NET sram_cs + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 70000 320440 ) N ;
+        + PLACED ( 95200 320440 ) N ;
     - sram_we + NET sram_we + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 74480 320440 ) N ;
-    - sram_wmask[0] + NET sram_wmask[0] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 84560 320440 ) N ;
-    - sram_wmask[1] + NET sram_wmask[1] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 89040 320440 ) N ;
-    - sram_wmask[2] + NET sram_wmask[2] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 99120 320440 ) N ;
+        + PLACED ( 99680 320440 ) N ;
     - sram_wmask[3] + NET sram_wmask[3] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 103600 320440 ) N ;
-    - sram_addr[0] + NET sram_addr[0] + DIRECTION OUTPUT + USE SIGNAL
+        + PLACED ( 104160 320440 ) N ;
+    - sram_wmask[2] + NET sram_wmask[2] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 113680 320440 ) N ;
-    - sram_addr[1] + NET sram_addr[1] + DIRECTION OUTPUT + USE SIGNAL
+        + PLACED ( 108640 320440 ) N ;
+    - sram_wmask[1] + NET sram_wmask[1] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 118160 320440 ) N ;
-    - sram_addr[2] + NET sram_addr[2] + DIRECTION OUTPUT + USE SIGNAL
+        + PLACED ( 113120 320440 ) N ;
+    - sram_wmask[0] + NET sram_wmask[0] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 128240 320440 ) N ;
-    - sram_addr[3] + NET sram_addr[3] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 132720 320440 ) N ;
-    - sram_addr[4] + NET sram_addr[4] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 142800 320440 ) N ;
-    - sram_addr[5] + NET sram_addr[5] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 147280 320440 ) N ;
-    - sram_addr[6] + NET sram_addr[6] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 157360 320440 ) N ;
-    - sram_addr[7] + NET sram_addr[7] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 161840 320440 ) N ;
+        + PLACED ( 117600 320440 ) N ;
     - sram_addr[8] + NET sram_addr[8] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 171920 320440 ) N ;
-    - sram_wdata[0] + NET sram_wdata[0] + DIRECTION OUTPUT + USE SIGNAL
+        + PLACED ( 122080 320440 ) N ;
+    - sram_addr[7] + NET sram_addr[7] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 176400 320440 ) N ;
-    - sram_wdata[1] + NET sram_wdata[1] + DIRECTION OUTPUT + USE SIGNAL
+        + PLACED ( 126560 320440 ) N ;
+    - sram_addr[6] + NET sram_addr[6] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 186480 320440 ) N ;
-    - sram_wdata[2] + NET sram_wdata[2] + DIRECTION OUTPUT + USE SIGNAL
+        + PLACED ( 131040 320440 ) N ;
+    - sram_addr[5] + NET sram_addr[5] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 190960 320440 ) N ;
-    - sram_wdata[3] + NET sram_wdata[3] + DIRECTION OUTPUT + USE SIGNAL
+        + PLACED ( 135520 320440 ) N ;
+    - sram_addr[4] + NET sram_addr[4] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 201040 320440 ) N ;
-    - sram_wdata[4] + NET sram_wdata[4] + DIRECTION OUTPUT + USE SIGNAL
+        + PLACED ( 140000 320440 ) N ;
+    - sram_addr[3] + NET sram_addr[3] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 205520 320440 ) N ;
-    - sram_wdata[5] + NET sram_wdata[5] + DIRECTION OUTPUT + USE SIGNAL
+        + PLACED ( 144480 320440 ) N ;
+    - sram_addr[2] + NET sram_addr[2] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 215600 320440 ) N ;
-    - sram_wdata[6] + NET sram_wdata[6] + DIRECTION OUTPUT + USE SIGNAL
+        + PLACED ( 148960 320440 ) N ;
+    - sram_addr[1] + NET sram_addr[1] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 220080 320440 ) N ;
-    - sram_wdata[7] + NET sram_wdata[7] + DIRECTION OUTPUT + USE SIGNAL
+        + PLACED ( 153440 320440 ) N ;
+    - sram_addr[0] + NET sram_addr[0] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 230160 320440 ) N ;
-    - sram_wdata[8] + NET sram_wdata[8] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 234640 320440 ) N ;
-    - sram_wdata[9] + NET sram_wdata[9] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 244720 320440 ) N ;
-    - sram_wdata[10] + NET sram_wdata[10] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 249200 320440 ) N ;
-    - sram_wdata[11] + NET sram_wdata[11] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 259280 320440 ) N ;
-    - sram_wdata[12] + NET sram_wdata[12] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 263760 320440 ) N ;
-    - sram_wdata[13] + NET sram_wdata[13] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 273840 320440 ) N ;
-    - sram_wdata[14] + NET sram_wdata[14] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 278320 320440 ) N ;
-    - sram_wdata[15] + NET sram_wdata[15] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 288400 320440 ) N ;
-    - sram_wdata[16] + NET sram_wdata[16] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 292880 320440 ) N ;
-    - sram_wdata[17] + NET sram_wdata[17] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 302960 320440 ) N ;
-    - sram_wdata[18] + NET sram_wdata[18] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 307440 320440 ) N ;
-    - sram_wdata[19] + NET sram_wdata[19] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 317520 320440 ) N ;
-    - sram_wdata[20] + NET sram_wdata[20] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 322000 320440 ) N ;
-    - sram_wdata[21] + NET sram_wdata[21] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 332080 320440 ) N ;
-    - sram_wdata[22] + NET sram_wdata[22] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 336560 320440 ) N ;
-    - sram_wdata[23] + NET sram_wdata[23] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 346640 320440 ) N ;
-    - sram_wdata[24] + NET sram_wdata[24] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 351120 320440 ) N ;
-    - sram_wdata[25] + NET sram_wdata[25] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 361200 320440 ) N ;
-    - sram_wdata[26] + NET sram_wdata[26] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 365680 320440 ) N ;
-    - sram_wdata[27] + NET sram_wdata[27] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 375760 320440 ) N ;
-    - sram_wdata[28] + NET sram_wdata[28] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 380240 320440 ) N ;
-    - sram_wdata[29] + NET sram_wdata[29] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 390320 320440 ) N ;
-    - sram_wdata[30] + NET sram_wdata[30] + DIRECTION OUTPUT + USE SIGNAL
-      + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 394800 320440 ) N ;
+        + PLACED ( 157920 320440 ) N ;
     - sram_wdata[31] + NET sram_wdata[31] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 404880 320440 ) N ;
-    - sram_rdata[0] + NET sram_rdata[0] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 162400 320440 ) N ;
+    - sram_wdata[30] + NET sram_wdata[30] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 409360 320440 ) N ;
-    - sram_rdata[1] + NET sram_rdata[1] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 166880 320440 ) N ;
+    - sram_wdata[29] + NET sram_wdata[29] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 419440 320440 ) N ;
-    - sram_rdata[2] + NET sram_rdata[2] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 171360 320440 ) N ;
+    - sram_wdata[28] + NET sram_wdata[28] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 423920 320440 ) N ;
-    - sram_rdata[3] + NET sram_rdata[3] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 175840 320440 ) N ;
+    - sram_wdata[27] + NET sram_wdata[27] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 434000 320440 ) N ;
-    - sram_rdata[4] + NET sram_rdata[4] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 180320 320440 ) N ;
+    - sram_wdata[26] + NET sram_wdata[26] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 438480 320440 ) N ;
-    - sram_rdata[5] + NET sram_rdata[5] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 184800 320440 ) N ;
+    - sram_wdata[25] + NET sram_wdata[25] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 448560 320440 ) N ;
-    - sram_rdata[6] + NET sram_rdata[6] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 189280 320440 ) N ;
+    - sram_wdata[24] + NET sram_wdata[24] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 453040 320440 ) N ;
-    - sram_rdata[7] + NET sram_rdata[7] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 193760 320440 ) N ;
+    - sram_wdata[23] + NET sram_wdata[23] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 463120 320440 ) N ;
-    - sram_rdata[8] + NET sram_rdata[8] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 198240 320440 ) N ;
+    - sram_wdata[22] + NET sram_wdata[22] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 467600 320440 ) N ;
-    - sram_rdata[9] + NET sram_rdata[9] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 202720 320440 ) N ;
+    - sram_wdata[21] + NET sram_wdata[21] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 477680 320440 ) N ;
-    - sram_rdata[10] + NET sram_rdata[10] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 207200 320440 ) N ;
+    - sram_wdata[20] + NET sram_wdata[20] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 482160 320440 ) N ;
-    - sram_rdata[11] + NET sram_rdata[11] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 211680 320440 ) N ;
+    - sram_wdata[19] + NET sram_wdata[19] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 492240 320440 ) N ;
-    - sram_rdata[12] + NET sram_rdata[12] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 216160 320440 ) N ;
+    - sram_wdata[18] + NET sram_wdata[18] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 496720 320440 ) N ;
-    - sram_rdata[13] + NET sram_rdata[13] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 220640 320440 ) N ;
+    - sram_wdata[17] + NET sram_wdata[17] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 506800 320440 ) N ;
-    - sram_rdata[14] + NET sram_rdata[14] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 225120 320440 ) N ;
+    - sram_wdata[16] + NET sram_wdata[16] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 511280 320440 ) N ;
-    - sram_rdata[15] + NET sram_rdata[15] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 229600 320440 ) N ;
+    - sram_wdata[15] + NET sram_wdata[15] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 521360 320440 ) N ;
-    - sram_rdata[16] + NET sram_rdata[16] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 234080 320440 ) N ;
+    - sram_wdata[14] + NET sram_wdata[14] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 525840 320440 ) N ;
-    - sram_rdata[17] + NET sram_rdata[17] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 238560 320440 ) N ;
+    - sram_wdata[13] + NET sram_wdata[13] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 535920 320440 ) N ;
-    - sram_rdata[18] + NET sram_rdata[18] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 243040 320440 ) N ;
+    - sram_wdata[12] + NET sram_wdata[12] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 540400 320440 ) N ;
-    - sram_rdata[19] + NET sram_rdata[19] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 247520 320440 ) N ;
+    - sram_wdata[11] + NET sram_wdata[11] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 550480 320440 ) N ;
-    - sram_rdata[20] + NET sram_rdata[20] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 252000 320440 ) N ;
+    - sram_wdata[10] + NET sram_wdata[10] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 554960 320440 ) N ;
-    - sram_rdata[21] + NET sram_rdata[21] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 256480 320440 ) N ;
+    - sram_wdata[9] + NET sram_wdata[9] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 565040 320440 ) N ;
-    - sram_rdata[22] + NET sram_rdata[22] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 260960 320440 ) N ;
+    - sram_wdata[8] + NET sram_wdata[8] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 569520 320440 ) N ;
-    - sram_rdata[23] + NET sram_rdata[23] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 265440 320440 ) N ;
+    - sram_wdata[7] + NET sram_wdata[7] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 579600 320440 ) N ;
-    - sram_rdata[24] + NET sram_rdata[24] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 269920 320440 ) N ;
+    - sram_wdata[6] + NET sram_wdata[6] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 584080 320440 ) N ;
-    - sram_rdata[25] + NET sram_rdata[25] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 274400 320440 ) N ;
+    - sram_wdata[5] + NET sram_wdata[5] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 594160 320440 ) N ;
-    - sram_rdata[26] + NET sram_rdata[26] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 278880 320440 ) N ;
+    - sram_wdata[4] + NET sram_wdata[4] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 598640 320440 ) N ;
-    - sram_rdata[27] + NET sram_rdata[27] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 283360 320440 ) N ;
+    - sram_wdata[3] + NET sram_wdata[3] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 608720 320440 ) N ;
-    - sram_rdata[28] + NET sram_rdata[28] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 287840 320440 ) N ;
+    - sram_wdata[2] + NET sram_wdata[2] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 613200 320440 ) N ;
-    - sram_rdata[29] + NET sram_rdata[29] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 292320 320440 ) N ;
+    - sram_wdata[1] + NET sram_wdata[1] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 623280 320440 ) N ;
-    - sram_rdata[30] + NET sram_rdata[30] + DIRECTION INPUT + USE SIGNAL
+        + PLACED ( 296800 320440 ) N ;
+    - sram_wdata[0] + NET sram_wdata[0] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 627760 320440 ) N ;
+        + PLACED ( 301280 320440 ) N ;
+    - uio_oe[7] + NET uio_oe[7] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 305760 320440 ) N ;
+    - uio_oe[6] + NET uio_oe[6] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 310240 320440 ) N ;
+    - uio_oe[5] + NET uio_oe[5] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 314720 320440 ) N ;
+    - uio_oe[4] + NET uio_oe[4] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 319200 320440 ) N ;
+    - uio_oe[3] + NET uio_oe[3] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 323680 320440 ) N ;
+    - uio_oe[2] + NET uio_oe[2] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 328160 320440 ) N ;
+    - uio_oe[1] + NET uio_oe[1] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 332640 320440 ) N ;
+    - uio_oe[0] + NET uio_oe[0] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 337120 320440 ) N ;
+    - uio_out[7] + NET uio_out[7] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 341600 320440 ) N ;
+    - uio_out[6] + NET uio_out[6] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 346080 320440 ) N ;
+    - uio_out[5] + NET uio_out[5] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 350560 320440 ) N ;
+    - uio_out[4] + NET uio_out[4] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 355040 320440 ) N ;
+    - uio_out[3] + NET uio_out[3] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 359520 320440 ) N ;
+    - uio_out[2] + NET uio_out[2] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 364000 320440 ) N ;
+    - uio_out[1] + NET uio_out[1] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 368480 320440 ) N ;
+    - uio_out[0] + NET uio_out[0] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 372960 320440 ) N ;
+    - uo_out[7] + NET uo_out[7] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 377440 320440 ) N ;
+    - uo_out[6] + NET uo_out[6] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 381920 320440 ) N ;
+    - uo_out[5] + NET uo_out[5] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 386400 320440 ) N ;
+    - uo_out[4] + NET uo_out[4] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 390880 320440 ) N ;
+    - uo_out[3] + NET uo_out[3] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 395360 320440 ) N ;
+    - uo_out[2] + NET uo_out[2] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 399840 320440 ) N ;
+    - uo_out[1] + NET uo_out[1] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 404320 320440 ) N ;
+    - uo_out[0] + NET uo_out[0] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 408800 320440 ) N ;
     - sram_rdata[31] + NET sram_rdata[31] + DIRECTION INPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 637840 320440 ) N ;
+        + PLACED ( 413280 320440 ) N ;
+    - sram_rdata[30] + NET sram_rdata[30] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 417760 320440 ) N ;
+    - sram_rdata[29] + NET sram_rdata[29] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 422240 320440 ) N ;
+    - sram_rdata[28] + NET sram_rdata[28] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 426720 320440 ) N ;
+    - sram_rdata[27] + NET sram_rdata[27] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 431200 320440 ) N ;
+    - sram_rdata[26] + NET sram_rdata[26] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 435680 320440 ) N ;
+    - sram_rdata[25] + NET sram_rdata[25] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 440160 320440 ) N ;
+    - sram_rdata[24] + NET sram_rdata[24] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 444640 320440 ) N ;
+    - sram_rdata[23] + NET sram_rdata[23] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 449120 320440 ) N ;
+    - sram_rdata[22] + NET sram_rdata[22] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 453600 320440 ) N ;
+    - sram_rdata[21] + NET sram_rdata[21] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 458080 320440 ) N ;
+    - sram_rdata[20] + NET sram_rdata[20] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 462560 320440 ) N ;
+    - sram_rdata[19] + NET sram_rdata[19] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 467040 320440 ) N ;
+    - sram_rdata[18] + NET sram_rdata[18] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 471520 320440 ) N ;
+    - sram_rdata[17] + NET sram_rdata[17] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 476000 320440 ) N ;
+    - sram_rdata[16] + NET sram_rdata[16] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 480480 320440 ) N ;
+    - sram_rdata[15] + NET sram_rdata[15] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 484960 320440 ) N ;
+    - sram_rdata[14] + NET sram_rdata[14] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 489440 320440 ) N ;
+    - sram_rdata[13] + NET sram_rdata[13] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 493920 320440 ) N ;
+    - sram_rdata[12] + NET sram_rdata[12] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 498400 320440 ) N ;
+    - sram_rdata[11] + NET sram_rdata[11] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 502880 320440 ) N ;
+    - sram_rdata[10] + NET sram_rdata[10] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 507360 320440 ) N ;
+    - sram_rdata[9] + NET sram_rdata[9] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 511840 320440 ) N ;
+    - sram_rdata[8] + NET sram_rdata[8] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 516320 320440 ) N ;
+    - sram_rdata[7] + NET sram_rdata[7] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 520800 320440 ) N ;
+    - sram_rdata[6] + NET sram_rdata[6] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 525280 320440 ) N ;
+    - sram_rdata[5] + NET sram_rdata[5] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 529760 320440 ) N ;
+    - sram_rdata[4] + NET sram_rdata[4] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 534240 320440 ) N ;
+    - sram_rdata[3] + NET sram_rdata[3] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 538720 320440 ) N ;
+    - sram_rdata[2] + NET sram_rdata[2] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 543200 320440 ) N ;
+    - sram_rdata[1] + NET sram_rdata[1] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 547680 320440 ) N ;
+    - sram_rdata[0] + NET sram_rdata[0] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 552160 320440 ) N ;
+    - uio_in[7] + NET uio_in[7] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 556640 320440 ) N ;
+    - uio_in[6] + NET uio_in[6] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 561120 320440 ) N ;
+    - uio_in[5] + NET uio_in[5] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 565600 320440 ) N ;
+    - uio_in[4] + NET uio_in[4] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 570080 320440 ) N ;
+    - uio_in[3] + NET uio_in[3] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 574560 320440 ) N ;
+    - uio_in[2] + NET uio_in[2] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 579040 320440 ) N ;
+    - uio_in[1] + NET uio_in[1] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 583520 320440 ) N ;
+    - uio_in[0] + NET uio_in[0] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 588000 320440 ) N ;
+    - ui_in[7] + NET ui_in[7] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 592480 320440 ) N ;
+    - ui_in[6] + NET ui_in[6] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 596960 320440 ) N ;
+    - ui_in[5] + NET ui_in[5] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 601440 320440 ) N ;
+    - ui_in[4] + NET ui_in[4] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 605920 320440 ) N ;
+    - ui_in[3] + NET ui_in[3] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 610400 320440 ) N ;
+    - ui_in[2] + NET ui_in[2] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 614880 320440 ) N ;
+    - ui_in[1] + NET ui_in[1] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 619360 320440 ) N ;
+    - ui_in[0] + NET ui_in[0] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 623840 320440 ) N ;
+    - rst_n + NET rst_n + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 628320 320440 ) N ;
+    - clk + NET clk + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 632800 320440 ) N ;
+    - ena + NET ena + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 637280 320440 ) N ;
 END PINS
 SPECIALNETS 2 ;
     - VDD + USE POWER ;

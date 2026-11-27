@@ -1,27 +1,36 @@
 #!/usr/bin/env python3
-"""Add the shared-SRAM pins to Tiny Tapeout's GF180 1x1 tile template.
+"""Make the 1x1 SRAM tile template from Tiny Tapeout's GF180 1x1 tile.
 
-The standard tile (tt_block_1x1_pgvdd.def, copied unchanged from
-tt-support-tools) has 43 signal pins on Metal4 along its top edge, 7.28 um
-apart. An SRAM tile also needs the 79 shared-SRAM signals the multiplexer
-routes to it (tt-multiplexer ol2/tt_top/tt_um_sram_tpl.v):
+An SRAM tile has the 43 standard signal pins plus the 79 shared-SRAM signals
+(tt-multiplexer ol2/tt_top/tt_um_sram_tpl.v):
 
   outputs: sram_cs, sram_we, sram_wmask[3:0], sram_addr[8:0], sram_wdata[31:0]
   inputs:  sram_rdata[31:0]
 
-They go into the gaps between the existing pins, two per gap (2.24 um and
-4.48 um after each existing pin), same layer, size and edge as the standard
-pins, so the top-level router reaches them the same way.
+The multiplexer connects a tile to its mux with straight vertical wires from
+each mux pin to the tile edge, and the router finishes the connection along
+the edge. With 122 pins in the narrow gap between mux and tile, the pins must
+be in the same order as the mux pins or the wires cross and the gap
+congests. So every pin (standard and SRAM) is placed at the x of the mux pin
+it connects to (tile/mux_pin_x.json, measured from a placed chip).
+
+Tiles on the left half of the chip see that pattern shifted by 1.68 um
+(mirrored muxes), so pins sit halfway between the two: each wire then needs a
+0.84 um jog and stays 1.4 um from its neighbour's pin, on either half.
+
+Pins keep Tiny Tapeout's layer, size and edge (Metal4, top edge).
 
 Usage: python3 tile/gen_sram_tile.py  (writes tile/tt_block_1x1_pgvdd_sram.def)
 SPDX-License-Identifier: Apache-2.0
 """
+import json
 import os
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'tt_block_1x1_pgvdd.def')
 DST = os.path.join(HERE, 'tt_block_1x1_pgvdd_sram.def')
+MUX = os.path.join(HERE, 'mux_pin_x.json')
 
 SRAM_PINS = (
 	[('sram_cs', 'OUTPUT'), ('sram_we', 'OUTPUT')]
@@ -32,7 +41,7 @@ SRAM_PINS = (
 )
 
 PIN_RE = re.compile(
-	r'    - (\S+) \+ NET \S+ \+ DIRECTION \S+ \+ USE SIGNAL\n'
+	r'    - (\S+) \+ NET (\S+) \+ DIRECTION (\S+) \+ USE SIGNAL\n'
 	r'      \+ PORT\n'
 	r'        \+ LAYER (\S+) \( (-?\d+) (-?\d+) \) \( (-?\d+) (-?\d+) \)\n'
 	r'        \+ PLACED \( (-?\d+) (-?\d+) \) (\S+) ;\n')
@@ -40,40 +49,50 @@ PIN_RE = re.compile(
 
 def main():
 	d = open(SRC).read()
-	pins = PIN_RE.findall(d)
-	if len(pins) != 43:
-		raise SystemExit(f'expected 43 standard pins, found {len(pins)}')
-	layer, lx0, ly0, lx1, ly1 = pins[0][1:6]
-	y, orient = pins[0][7], pins[0][8]
-	xs = sorted(int(p[6]) for p in pins)
+	mux = json.load(open(MUX))
+	xs_um = mux['pins']
+	shift = mux['left_half_shift_um'] / 2
 	dbu = int(re.search(r'UNITS DISTANCE MICRONS (\d+)', d).group(1))
 
-	slots = []
-	for x in xs[:-1]:
-		for off_um in (2.24, 4.48):
-			slots.append(x + int(off_um * dbu))
-	if len(slots) < len(SRAM_PINS):
-		raise SystemExit('not enough pin slots')
-	slots.sort()
+	std = PIN_RE.findall(d)
+	if len(std) != 43:
+		raise SystemExit(f'expected 43 standard pins, found {len(std)}')
+	layer, lx0, ly0, lx1, ly1 = std[0][3:8]
+	y, orient = std[0][9], std[0][10]
 
-	new_pins = []
-	new_nets = []
-	for (name, direction), x in zip(SRAM_PINS, slots):
-		new_pins.append(
+	pins = [(p[0], p[2]) for p in std] + SRAM_PINS
+	missing = [n for n, _ in pins if n not in xs_um]
+	if missing or len(xs_um) != len(pins):
+		raise SystemExit(f'mux pin table does not match the tile pins: {missing}')
+
+	def x_of(name):
+		return int(round((xs_um[name] + shift) * dbu / 10)) * 10
+
+	text = []
+	for name, direction in sorted(pins, key=lambda p: x_of(p[0])):
+		text.append(
 			f'    - {name} + NET {name} + DIRECTION {direction} + USE SIGNAL\n'
 			f'      + PORT\n'
 			f'        + LAYER {layer} ( {lx0} {ly0} ) ( {lx1} {ly1} )\n'
-			f'        + PLACED ( {x} {y} ) {orient} ;\n')
-		new_nets.append(f'    - {name} ( PIN {name} ) + USE SIGNAL ;\n')
+			f'        + PLACED ( {x_of(name)} {y} ) {orient} ;\n')
+
+	# Replace the standard signal pins, keep the power pins.
+	start = d.index(PIN_RE.search(d).group(0))
+	end = PIN_RE.search(d, start)
+	for m in PIN_RE.finditer(d):
+		end = m.end()
+	d = d[:start] + ''.join(text) + d[end:]
 
 	n_pins = int(re.search(r'\nPINS (\d+) ;', d).group(1))
 	d = d.replace(f'\nPINS {n_pins} ;', f'\nPINS {n_pins + len(SRAM_PINS)} ;', 1)
-	d = d.replace('END PINS', ''.join(new_pins) + 'END PINS', 1)
 	n_nets = int(re.search(r'\nNETS (\d+) ;', d).group(1))
 	d = d.replace(f'\nNETS {n_nets} ;', f'\nNETS {n_nets + len(SRAM_PINS)} ;', 1)
-	d = d.replace('END NETS', ''.join(new_nets) + 'END NETS', 1)
+	d = d.replace('END NETS', ''.join(
+		f'    - {n} ( PIN {n} ) + USE SIGNAL ;\n' for n, _ in SRAM_PINS) + 'END NETS', 1)
 	open(DST, 'w').write(d)
-	print(f'{DST}: {n_pins} + {len(SRAM_PINS)} pins')
+	xs = sorted(x_of(n) for n, _ in pins)
+	print(f'{DST}: {len(pins)} signal pins, x {xs[0]/dbu}..{xs[-1]/dbu} um, '
+		f'min pitch {min(b - a for a, b in zip(xs, xs[1:]))/dbu} um')
 
 
 if __name__ == '__main__':
