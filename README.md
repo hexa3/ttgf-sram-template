@@ -87,14 +87,14 @@ the SRAM yet):
 - name: example_sram      # your top module without "tt_um_"
   width: 1
   height: 1
-  mux_id: 11              # must be a branch with SRAM, see below
-  blk_id: 0               # slot in that branch
+  mux_id: 11              # 3, 7, 11 or 13 (the branches with SRAM)
+  blk_id: 0               # 0-7, slot in that branch
   uses_sram: true
 ```
 
-- **Only branch 11** can reach the SRAM on the current chip configuration
-  (`TT_SRAM_MASK` enables branches 5, 7, 11 and 15, but 5, 7 and 15 have no
-  mux in `TT_MUX_MASK`).
+- **32 tiles can reach the SRAM:** blocks 0-7 of branches **3, 7, 11 and 13**
+  (`TT_SRAM_MASK`). Use one of those for `mux_id`. Any other branch has no
+  SRAM wires, and the tile won't connect to the memory.
 - Only 1x1 tiles are provided here; larger tiles need the same pins added to
   the matching template.
 
