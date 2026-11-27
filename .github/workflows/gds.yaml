@@ -1,0 +1,83 @@
+name: gds
+
+# Hardens the SRAM tile with LibreLane directly. Tiny Tapeout's tt-gds-action
+# cannot be used for SRAM projects: it forces the standard tile template (no
+# SRAM pins) and rejects modules with the extra sram_* ports.
+
+on:
+  push:
+  workflow_dispatch:
+
+env:
+  PDK: gf180mcuD
+  PDK_ROOT: ${{ github.workspace }}/.ciel
+  PDK_VERSION: 1689ac3f2dc763876eaf967227c7dfe831b031ae
+
+jobs:
+  gds:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Install Nix and configure FOSSi cache
+        uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            extra-substituters = https://nix-cache.fossi-foundation.org
+            extra-trusted-public-keys = nix-cache.fossi-foundation.org:3+K59iFwXqKsL7BNu6Guy0v+uTlwsxYQxjspXzqLYQs=
+
+      - name: Enable the gf180mcu PDK
+        run: |
+          pip install ciel==2.5.0
+          ciel enable --pdk gf180mcu $PDK_VERSION -l default
+
+      - name: Generate the SRAM tile template
+        run: python3 tile/gen_sram_tile.py
+
+      - name: Harden the tile
+        run: |
+          nix-shell shell.nix --run "python -m librelane --manual-pdk --pdk-root $PDK_ROOT \
+            --pdk $PDK --run-tag sram src/config.json tile/sram_tile.json"
+
+      - name: Check sign-off results
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          m = json.load(open("tile/runs/sram/final/metrics.json"))
+          checks = {
+              "magic__drc_error__count": 0,
+              "design__lvs_error__count": 0,
+              "route__drc_errors": 0,
+              "route__antenna_violation__count": 0,
+          }
+          bad = {k: m.get(k) for k, v in checks.items() if m.get(k) != v}
+          for k in checks:
+              print(f"{k}: {m.get(k)}")
+          print(f"setup WNS: {m.get('timing__setup__ws')}  hold WNS: {m.get('timing__hold__ws')}")
+          if bad or m.get("timing__setup__ws", 0) < 0 or m.get("timing__hold__ws", 0) < 0:
+              sys.exit(f"sign-off failed: {bad}")
+          PY
+
+      - name: upload tile views
+        if: success() || failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: tile
+          path: |
+            tile/runs/sram/final/gds/*
+            tile/runs/sram/final/lef/*
+            tile/runs/sram/final/pnl/*
+            tile/runs/sram/final/metrics.json
+
+      - name: GL test
+        run: |
+          sudo apt-get update && sudo apt-get install -y iverilog
+          pip install -r test/requirements.txt
+          cp tile/runs/sram/final/pnl/*.pnl.v test/gate_level_netlist.v
+          cd test
+          make clean
+          GATES=yes make
+          python -m cocotb_tools.check_results results.xml
