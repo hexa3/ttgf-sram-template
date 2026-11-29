@@ -14,9 +14,10 @@ be in the same order as the mux pins or the wires cross and the gap
 congests. So every pin (standard and SRAM) is placed at the x of the mux pin
 it connects to (tile/mux_pin_x.json, measured from a placed chip).
 
-Tiles on the left half of the chip see that pattern shifted by 1.68 um
-(mirrored muxes), so pins sit halfway between the two: each wire then needs a
-0.84 um jog and stays 1.4 um from its neighbour's pin, on either half.
+left_half_shift_um in that table is how far left-half tiles (mirrored muxes)
+see the pattern shifted; pins sit halfway between the two halves. In the
+wafer.space pad-ring layout both halves line up (shift 0), so every pin sits
+straight under its mux pin, on a Metal4 track, with no jog.
 
 Pins keep Tiny Tapeout's layer, size and edge (Metal4, top edge).
 
