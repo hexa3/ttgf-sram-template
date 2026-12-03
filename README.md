@@ -1,20 +1,37 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg)
 
-# Tiny Tapeout GF180 project template — with the shared SRAM
+# Tiny Tapeout GF180 template, with the shared SRAM
 
-A starting point for a Tiny Tapeout (GF180) project that uses the chip's
-**shared SRAM** from the shared-SRAM multiplexer
-([tt-multiplexer-sram-v2](https://github.com/opilitethesmartdev/tt-multiplexer-sram-v2)).
-It is the standard [ttgf-verilog-template](https://github.com/TinyTapeout/ttgf-verilog-template)
-plus everything an SRAM project needs:
+a starting point for a [Tiny Tapeout](https://tinytapeout.com/) (GF180) project that uses the chips **shared SRAM**: 512 words x 32 bits, sitting right there on the chip, if ur tile knows how to ask for it
 
-- the SRAM ports on your top module
-- a 1x1 tile with the 79 SRAM pins (`tile/`)
-- a testbench model of the SRAM with the same timing as the chip (`test/shared_sram.v`)
-- a GDS workflow that hardens the SRAM tile and gate-level tests it
+**[use this template](https://github.com/hexa3/ttgf-sram-template/generate)** · [the shared-SRAM multiplexer](https://github.com/opilitethesmartdev/tt-multiplexer-sram-v2) · [Tiny Tapeout FAQ](https://tinytapeout.com/faq/) · [all my projects](https://sheheryar.xyz/projects)
 
-The example in `src/project.v` writes and reads bytes and runs a full self-test
-of the memory. Replace it with your design.
+<img src="docs/tile-pins.png" width="900" alt="All 122 signal pins of the 1x1 SRAM tile along its top edge, grouped: sram_cs, sram_we, sram_wmask, sram_addr, sram_wdata, uio_oe, uio_out, uo_out, sram_rdata, uio_in, ui_in, rst_n, clk, ena">
+
+*the tile template. every pin sits right above the mux pin it connects to, so the 79 extra SRAM wires run straight*
+
+## What is it?
+
+its the standard [ttgf-verilog-template](https://github.com/TinyTapeout/ttgf-verilog-template) plus everything an SRAM project needs, for the shared-SRAM multiplexer ([tt-multiplexer-sram-v2](https://github.com/opilitethesmartdev/tt-multiplexer-sram-v2)):
+
+- the SRAM ports on ur top module
+- a 1x1 tile with the 79 SRAM pins ([`tile/`](tile/))
+- a testbench model of the SRAM with the same timing as the chip ([`test/shared_sram.v`](test/shared_sram.v))
+- a GDS workflow that hardens the SRAM tile and runs the tests on the gate-level netlist
+
+the example in [`src/project.v`](src/project.v) writes and reads bytes and runs a full self-test of the memory. replace it with ur design.
+
+## Why?
+
+the normal Tiny Tapeout flow cant do this. `tt-gds-action` forces the standard tile template (no SRAM pins) and rejects modules with extra ports, so if u want the SRAM u have to harden the tile urself. this repo is that, already set up and passing.
+
+```mermaid
+flowchart LR
+  T["ur tile<br/>(registers sram_*)"] -->|request| M["tt_mux"]
+  M --> S["spine"]
+  S --> R["shared SRAM<br/>512 x 32"]
+  R -->|sram_rdata| S2["spine"] --> M2["tt_mux"] --> T2["back to ur tile<br/>(next cycle)"]
+```
 
 ## The shared SRAM
 
@@ -29,13 +46,17 @@ output reg  [31:0] sram_wdata,
 input  wire [31:0] sram_rdata
 ```
 
-Timing (all on your `clk`):
+Timing (all on ur `clk`):
 
 - A request on `sram_*` is sampled on the rising edge of `clk`.
 - Read data for a request sampled at edge *N* is on `sram_rdata` during the
   following cycle; sample it at edge *N+1*. Reads can be issued every cycle.
 - A write changes only the bytes whose `sram_wmask` bit is set.
 - `sram_rdata` is 0 in the cycle after a cycle without a read.
+
+<img src="docs/sram-timing.png" width="900" alt="Timing diagram: reads of A0 and A1 on back to back cycles, each read's data available the cycle after it was sampled, then a write to A2 and zeros on sram_rdata after">
+
+*two back-to-back reads, then a write. drawn from the rules above*
 
 **Clock speed.** Timing analysis of the whole path (your tile → mux → spine
 → SRAM → back to your tile) at the chip's real 3.3 V supply, with this
@@ -54,7 +75,7 @@ example) and keep logic between `sram_rdata` and your flip-flops short.
 
 The memory is shared by all SRAM projects on the chip. Only the selected
 project can access it, and the contents stay when another project is selected,
-so don't rely on finding your own data again after someone else ran.
+so dont rely on finding ur own data again after someone else ran. (its a shared fridge. label ur stuff, and still expect it to be gone.)
 
 ## Testing
 
@@ -63,7 +84,7 @@ cd test
 make          # RTL simulation with the SRAM model
 ```
 
-`test/shared_sram.v` is the chip's SRAM front end (`rtl/tt_top.v` in the
+[`test/shared_sram.v`](test/shared_sram.v) is the chip's SRAM front end (`rtl/tt_top.v` in the
 multiplexer) around the SRAM's behavioural model, so a project that passes
 here sees the same timing on silicon. It is a model: the real SRAM macro has
 not been proven in silicon yet.
@@ -72,7 +93,7 @@ not been proven in silicon yet.
 
 Tiny Tapeout's `tt-gds-action` **cannot** build an SRAM tile: it forces the
 standard tile template (no SRAM pins) and rejects modules with extra ports.
-This repo hardens with LibreLane directly, with Tiny Tapeout's own GF180
+This repo hardens with [LibreLane](https://librelane.readthedocs.io/) directly, with Tiny Tapeout's own GF180
 settings:
 
 ```sh
@@ -90,8 +111,8 @@ netlist. If you rename your module or add source files, update
 The example design hardens with 0 DRC, 0 LVS, 0 antenna violations and
 positive setup/hold slack at 50 MHz.
 
-The tile template (`tile/gen_sram_tile.py`) puts all 122 signal pins at the
-positions of the mux pins they connect to (`tile/mux_pin_x.json`, measured
+The tile template ([`tile/gen_sram_tile.py`](tile/gen_sram_tile.py)) puts all 122 signal pins at the
+positions of the mux pins they connect to ([`tile/mux_pin_x.json`](tile/mux_pin_x.json), measured
 from a placed chip), so the wires between mux and tile run straight. With
 pins in any other order the 79 extra wires cross in the narrow gap between
 mux and tile and the chip fails global routing. The tile also buffers its
@@ -125,3 +146,18 @@ the SRAM yet):
 - [Tiny Tapeout FAQ](https://tinytapeout.com/faq/)
 - [Shared-SRAM multiplexer and its report](https://github.com/opilitethesmartdev/tt-multiplexer-sram-v2)
 - [LibreLane documentation](https://librelane.readthedocs.io/)
+- [ttgf-verilog-template](https://github.com/TinyTapeout/ttgf-verilog-template), the template this one starts from
+- [Khatam-V](https://github.com/hexa3/khatam-v), my game console on one Tiny Tapeout chip
+
+## Acknowledgments
+
+- [Tiny Tapeout](https://tinytapeout.com/) for the template, the GF180 settings and the whole idea
+- <a href="https://github.com/opilitethesmartdev">opilite</a> for the [shared-SRAM multiplexer](https://github.com/opilitethesmartdev/tt-multiplexer-sram-v2)
+
+## Contact
+
+if u have any questions [email me](mailto:hello@sheheryar.xyz) or open an issue :)
+
+---
+
+[home](https://sheheryar.xyz) · [all projects](https://sheheryar.xyz/projects) · [repository](https://github.com/hexa3/ttgf-sram-template)
